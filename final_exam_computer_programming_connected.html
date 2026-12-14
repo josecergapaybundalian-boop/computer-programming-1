@@ -1,0 +1,1868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Final Examination - Computer Programming</title>
+
+<style>
+:root {
+  --primary-bg: #090d16;
+  --card-bg: rgba(15, 23, 42, 0.85);
+  --accent: #38bdf8;
+  --accent-glow: rgba(56, 189, 248, 0.3);
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --border-color: #00e5ff;
+  --success: #22c55e;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;font-family:"Segoe UI", Roboto, Helvetica, Arial, sans-serif;}
+
+body{
+    background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+    color: var(--text-main);
+    min-height: 100vh;
+    padding-bottom: 0;
+    user-select: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.flash-alert {
+    animation: flash 0.4s alternate infinite;
+}
+@keyframes flash {
+    from { background: black; }
+    to { background: transparent; }
+}
+
+/* =====================================================
+   PRINT / PDF STYLES: ELEGANT PROGRAMMING CERTIFICATE
+===================================================== */
+#certificatePrintArea {
+    display: none;
+}
+
+@media print {
+    @page {
+        size: A4 landscape;
+        margin: 0;
+    }
+    body * {
+        visibility: hidden !important;
+    }
+    #certificatePrintArea, #certificatePrintArea * {
+        visibility: visible !important;
+    }
+    #certificatePrintArea {
+        display: block !important;
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        margin: 0 !important;
+        padding: 25px !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        box-sizing: border-box !important;
+        z-index: 999999 !important;
+    }
+    #certificatePrintArea {
+        display: block !important;
+        position: fixed !important;
+        inset: 0 !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        margin: 0 !important;
+        padding: 18px !important;
+        background: #f4f1e9 !important;
+        color: #13233b !important;
+        box-sizing: border-box !important;
+        z-index: 999999 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    .cert-frame {
+        height: 100% !important;
+        box-sizing: border-box !important;
+        padding: 25px 42px 20px !important;
+        border: 2px solid #b99a56 !important;
+        outline: 1px solid #13233b !important;
+        outline-offset: -9px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        text-align: center !important;
+        background: #fffdf8 !important;
+        position: relative !important;
+        overflow: hidden !important;
+        isolation: isolate !important;
+    }
+    .cert-watermark {
+        position: absolute !important;
+        right: 60px !important;
+        top: 115px !important;
+        z-index: -1 !important;
+        color: rgba(185,154,86,.08) !important;
+        font-family: Georgia, serif !important;
+        font-size: 180px !important;
+        font-weight: 800 !important;
+        letter-spacing: -12px !important;
+    }
+    .cert-topline, .cert-bottomline {
+        width: 100% !important;
+        color: #8a713d !important;
+        font-size: 8px !important;
+        font-weight: 700 !important;
+        letter-spacing: 2.2px !important;
+    }
+    .cert-header {
+        width: 100% !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 17px !important;
+        padding: 8px 0 14px !important;
+        border-bottom: 1px solid #ded5c3 !important;
+    }
+    .cert-logo { height: 58px !important; width: auto !important; }
+    .cert-header-copy { text-align: left !important; }
+    .cert-inst-title {
+        font-family: Georgia, serif !important;
+        font-size: 20px !important;
+        font-weight: 700 !important;
+        color: #13233b !important;
+        letter-spacing: .3px !important;
+    }
+    .cert-subtitle {
+        margin-top: 4px !important;
+        color: #8a713d !important;
+        font-size: 9px !important;
+        font-weight: 700 !important;
+        letter-spacing: .6px !important;
+        text-transform: uppercase !important;
+    }
+    .cert-subject-mark {
+        margin-left: auto !important;
+        border-left: 2px solid #b99a56 !important;
+        padding-left: 12px !important;
+        color: #13233b !important;
+        font-size: 10px !important;
+        line-height: 1.5 !important;
+        letter-spacing: 1.5px !important;
+        font-weight: 800 !important;
+        text-align: left !important;
+    }
+    .cert-title-area { margin-top: 4px !important; }
+    .cert-eyebrow {
+        color: #8a713d !important;
+        font-size: 9px !important;
+        font-weight: 800 !important;
+        letter-spacing: 3px !important;
+    }
+    .cert-main-title {
+        margin-top: 6px !important;
+        color: #13233b !important;
+        font-family: Georgia, serif !important;
+        font-size: 30px !important;
+        font-weight: 700 !important;
+        letter-spacing: .4px !important;
+    }
+    .cert-rule {
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        gap: 10px !important;
+        margin: 7px auto 9px !important;
+    }
+    .cert-rule span { display: block !important; width: 75px !important; border-top: 1px solid #b99a56 !important; }
+    .cert-diamond { color: #b99a56 !important; font-size: 9px !important; }
+    .cert-recipient-label {
+        color: #667085 !important;
+        font-size: 9px !important;
+        letter-spacing: 3px !important;
+        font-weight: 700 !important;
+    }
+    .cert-student-name {
+        display: inline-block !important;
+        min-width: 360px !important;
+        margin: 5px 0 7px !important;
+        padding: 0 20px 4px !important;
+        border-bottom: 1px solid #b99a56 !important;
+        color: #13233b !important;
+        font-family: Georgia, serif !important;
+        font-size: 30px !important;
+        font-style: italic !important;
+        font-weight: 700 !important;
+    }
+    .cert-meta-info {
+        color: #667085 !important;
+        font-size: 9px !important;
+        font-weight: 700 !important;
+        letter-spacing: .4px !important;
+    }
+    .meta-divider { color: #b99a56 !important; padding: 0 7px !important; }
+    .cert-body {
+        max-width: 790px !important;
+        margin: 5px 0 !important;
+        color: #455166 !important;
+        font-size: 11px !important;
+        line-height: 1.65 !important;
+    }
+    .cert-body strong { color: #13233b !important; }
+    .cert-score-card {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 35px !important;
+        padding: 10px 35px !important;
+        border: 1px solid #ded5c3 !important;
+        border-top: 2px solid #b99a56 !important;
+        background: #f8f5ed !important;
+    }
+    .cert-score-item { display: flex !important; flex-direction: column !important; gap: 3px !important; color: #13233b !important; }
+    .cert-score-label { font-size: 8px !important; font-weight: 800 !important; letter-spacing: 1.2px !important; color: #667085 !important; }
+    .cert-score-val { font-family: Georgia, serif !important; font-size: 23px !important; font-weight: 700 !important; color: #13233b !important; }
+    .cert-score-val small { font-family: "Segoe UI", sans-serif !important; font-size: 11px !important; color: #8a713d !important; }
+    .cert-score-divider { height: 36px !important; border-left: 1px solid #d6c9ae !important; }
+    .cert-footer-grid {
+        width: 100% !important;
+        display: flex !important;
+        align-items: flex-end !important;
+        justify-content: space-between !important;
+        gap: 25px !important;
+        padding: 0 20px !important;
+        margin-top: 4px !important;
+    }
+    .cert-date-block { color: #455166 !important; text-align: left !important; font-size: 9px !important; line-height: 1.65 !important; }
+    .cert-date-block strong { color: #13233b !important; }
+    .cert-footer-label { margin-bottom: 4px !important; color: #8a713d !important; font-size: 8px !important; font-weight: 800 !important; letter-spacing: 1.4px !important; }
+    .cert-signature-block { min-width: 280px !important; text-align: center !important; }
+    .cert-signature-script {
+        margin: 0 auto -2px !important;
+        color: #173f73 !important;
+        font-family: "Brush Script MT", "Segoe Script", cursive !important;
+        font-size: 27px !important;
+        font-style: italic !important;
+        font-weight: 600 !important;
+        transform: rotate(-5deg) !important;
+    }
+    .cert-signature-line { width: 250px !important; margin: 4px auto !important; border-top: 1px solid #13233b !important; }
+    .cert-teacher-name { color: #13233b !important; font-size: 10px !important; font-weight: 800 !important; }
+    .cert-teacher-title { margin-top: 3px !important; color: #667085 !important; font-size: 8px !important; letter-spacing: .7px !important; text-transform: uppercase !important; }
+
+    /* Force the certificate to occupy exactly one A4 landscape page. */
+    html, body {
+        width: 297mm !important;
+        height: 210mm !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+    }
+    #certificatePrintArea {
+        position: absolute !important;
+        inset: 0 !important;
+        width: 297mm !important;
+        height: 210mm !important;
+        min-height: 0 !important;
+        max-height: 210mm !important;
+        padding: 8mm !important;
+        margin: 0 !important;
+        overflow: hidden !important;
+        page-break-before: avoid !important;
+        page-break-after: avoid !important;
+        break-before: avoid-page !important;
+        break-after: avoid-page !important;
+    }
+    .cert-frame {
+        width: 100% !important;
+        height: 100% !important;
+        min-height: 0 !important;
+        max-height: 100% !important;
+        padding: 18px 34px 14px !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid-page !important;
+    }
+    .cert-signature-block {
+        min-width: 280px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: flex-end !important;
+        text-align: center !important;
+    }
+    .cert-signature-script {
+        display: block !important;
+        width: 100% !important;
+        text-align: center !important;
+        line-height: 1.05 !important;
+        margin: 0 auto -2px !important;
+        transform: rotate(-5deg) !important;
+        transform-origin: center center !important;
+    }
+    .cert-signature-line { display: block !important; margin: 4px auto !important; } 
+}
+
+
+/* FULLSCREEN OVERLAY ON OPEN */
+#startModalOverlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background: rgba(9, 13, 22, 0.96);
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+}
+#startModalOverlay h2 {
+    color: var(--accent);
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+#startModalOverlay p {
+    color: var(--text-muted);
+    font-size: 16px;
+    margin-bottom: 24px;
+    max-width: 550px;
+    line-height: 1.5;
+}
+.btn-start-exam {
+    padding: 16px 36px;
+    font-size: 18px;
+    font-weight: bold;
+    background: var(--accent);
+    color: #0f172a;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 0 20px var(--accent-glow);
+    transition: all 0.3s ease;
+}
+.btn-start-exam:hover {
+    background: #7dd3fc;
+    transform: scale(1.05);
+}
+
+/* ACTIONS BAR */
+.actions-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 36px;
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+}
+.home-btn {
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--accent);
+    background: rgba(30, 41, 59, 0.6);
+    color: var(--accent);
+    cursor: pointer;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.25s ease;
+}
+.home-btn:hover {
+    background: var(--accent);
+    color: #0f172a;
+    box-shadow: 0 0 12px var(--accent-glow);
+}
+
+.header{
+    text-align:center;
+    padding:20px 20px 10px;
+    background: rgba(9, 13, 22, 0.8);
+    border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+    margin-bottom: 20px;
+}
+.header img{height:90px; width:auto; filter: drop-shadow(0 0 10px var(--accent-glow));}
+.header h1{color: var(--accent); font-size: 24px; font-weight: 700; margin-top: 8px;}
+.header h2{color: var(--text-main); font-size: 18px; font-weight: 500;}
+.header h3{color: var(--text-muted); font-size: 14px; font-weight: 400;}
+
+.timer{
+    text-align:center;
+    font-size:20px;
+    font-weight:bold;
+    margin-bottom:20px;
+    color: var(--accent);
+    background: rgba(15, 23, 42, 0.9);
+    display: inline-block;
+    padding: 8px 24px;
+    border-radius: 30px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 0 12px var(--accent-glow);
+}
+.timer-wrapper{text-align:center;}
+
+.container{
+    width:92%;
+    max-width:1200px;
+    margin:auto;
+    background: var(--card-bg);
+    padding:28px;
+    border-radius:16px;
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    margin-bottom: 40px;
+}
+
+.info-table{
+    width:100%;
+    border-collapse:collapse;
+    margin-bottom:28px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+.info-table td{
+    border:1px solid rgba(56, 189, 248, 0.3);
+    padding:10px 12px;
+    font-size: 14px;
+}
+.info-table td.label{
+    font-weight:bold;
+    background:rgba(0, 229, 255, 0.12);
+    width:18%;
+    color: var(--accent);
+}
+.info-table input{
+    width:98%;
+    padding:6px 10px;
+    background:rgba(255,255,255,0.95);
+    border:1px solid var(--border-color);
+    border-radius:4px;
+    color:#0f172a;
+    font-size:14px;
+    font-weight: 500;
+}
+
+.section-card {
+    background: rgba(30, 41, 59, 0.4);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 24px;
+}
+
+.passage-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+    padding-bottom: 12px;
+}
+
+.passage-header h3 {
+    color: var(--accent);
+    font-size: 18px;
+}
+
+.passage-img-container {
+    text-align: center;
+    margin: 16px 0;
+}
+
+.passage-img {
+    width: 100%;
+    max-width: 750px;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 2px solid var(--accent);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+}
+
+.reading-passage-text p {
+    color: var(--text-main);
+    line-height: 1.7;
+    margin-bottom: 12px;
+    font-size: 15px;
+    text-align: justify;
+}
+
+/* SIDE BY SIDE GRID CONTAINER FOR QUESTIONS */
+.questions-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+}
+@media (max-width: 768px) {
+    .questions-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.question{
+    border:1px solid rgba(56, 189, 248, 0.3);
+    padding:16px;
+    margin-bottom: 0;
+    border-radius:8px;
+    background:rgba(15, 23, 42, 0.6);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.question-title {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--text-main);
+}
+
+.choice{
+    padding:10px 14px;
+    margin:6px 0;
+    border:1px solid rgba(255,255,255,0.2);
+    border-radius:6px;
+    cursor:pointer;
+    transition: all 0.2s ease;
+    background: rgba(255, 255, 255, 0.05);
+    font-size: 14.5px;
+}
+.choice:hover{
+    background:rgba(56, 189, 248, 0.2);
+    border-color: var(--accent);
+}
+.choice.selected{
+    background:#38bdf8;
+    color:#0f172a;
+    font-weight:bold;
+    border-color:#38bdf8;
+}
+
+/* Locked state after choosing an answer */
+.question.locked .choice {
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+.question.locked .choice.selected {
+    opacity: 1;
+}
+
+button{
+    padding:12px 28px;
+    font-size:16px;
+    border:none;
+    border-radius:8px;
+    margin:10px;
+    cursor:pointer;
+    font-weight:bold;
+    transition: all 0.25s ease;
+}
+.btn-submit{background:var(--accent);color:#090d16}
+.btn-submit:hover{background:#7dd3fc; box-shadow: 0 0 15px var(--accent-glow);}
+.btn-print{background:var(--success);color:#fff}
+.btn-print:hover{background:#16a34a}
+
+/* RETAKE POPUP MODAL */
+#retakeModalOverlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+    z-index: 10001;
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+.modal-card {
+    background: #0f172a;
+    border: 2px solid var(--accent);
+    border-radius: 16px;
+    padding: 30px;
+    max-width: 450px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 0 30px var(--accent-glow);
+}
+.modal-card h3 {
+    color: var(--accent);
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+.modal-card p {
+    color: var(--text-main);
+    font-size: 16px;
+    margin-bottom: 24px;
+    line-height: 1.5;
+}
+.modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+}
+.btn-modal-yes {
+    background: var(--accent);
+    color: #0f172a;
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+}
+.btn-modal-no {
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-weight: bold;
+    border: 1px solid #aaa;
+    cursor: pointer;
+}
+
+/* FOOTER */
+footer {
+    background: rgba(9, 13, 22, 0.95);
+    border-top: 1px solid rgba(56, 189, 248, 0.25);
+    padding: 24px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 13.5px;
+    margin-top: auto;
+}
+footer strong {
+    color: var(--accent);
+}
+
+/* SECURITY WARNING OVERLAY */
+#securityOverlay{
+    position:fixed;
+    top:0;left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.92);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:9999;
+    animation:blink 0.6s infinite;
+}
+
+#securityOverlay h1{
+    color:#fff;
+    font-size:36px;
+    text-align:center;
+    line-height: 1.4;
+}
+
+@keyframes blink{
+    0%{opacity:1;}
+    50%{opacity:0.2;}
+    100%{opacity:1;}
+}
+
+.freeze *{
+    pointer-events:none !important;
+}
+
+#result{
+    text-align:center;
+    font-size:20px;
+    margin-top:24px;
+    padding:20px;
+    background:rgba(0,229,255,0.1);
+    border-radius:10px;
+    border:1px solid var(--border-color);
+    display:none;
+}
+</style>
+</head>
+
+<body
+oncopy="return false"
+oncut="return false"
+onpaste="return false"
+oncontextmenu="return false"
+ondragstart="return false"
+onselectstart="return false">
+
+<!-- START OVERLAY TO INITIATE FULLSCREEN -->
+<div id="startModalOverlay">
+    <h2>FINAL EXAMINATION</h2>
+    <p>Chumphon Vocational College — Information Technology Department<br>Computer Programming (21910-2010)</p>
+    <button class="btn-start-exam" onclick="startExamFullscreen()">Click Here to Begin Final Exam</button>
+</div>
+
+<!-- ACTION BAR WITH INDEX HOME BUTTON -->
+<div class="actions-bar">
+    <a href="index.html" class="home-btn">🏠 Home</a>
+<a href="students_final_grading_system_programming_connected.html" id="final-grading-link" style="display:inline-block;margin:10px;padding:9px 14px;border:1px solid #38bdf8;border-radius:8px;color:#7dd3fc;text-decoration:none;">🏆 Final Grading System</a>
+    <div style="font-size: 13px; color: var(--text-muted);">
+        Subject: <strong style="color: var(--accent);">Computer Programming (21910-2010)</strong>
+    </div>
+</div>
+
+<div class="header">
+    <img src="https://image2url.com/r2/default/images/1769014503355-aed3a663-edee-4712-974b-a5aa8787a845.png" alt="Chumphon Vocational College Logo">
+    <h1>FINAL EXAMINATION</h1>
+    <h2>Chumphon Vocational College</h2>
+    <h3>Information Technology Department</h3>
+</div>
+
+<div class="timer-wrapper">
+    <div class="timer" id="timer">Time Remaining: 90:00</div>
+</div>
+
+<div class="container">
+
+<table class="info-table">
+<tr>
+    <td class="label">Course Title</td>
+    <td><input value="Computer Programming" readonly></td>
+    <td class="label">Course Code</td>
+    <td><input value="21910-2010" readonly></td>
+</tr>
+<tr>
+    <td class="label">Group Code</td>
+    <td><input value="672191005" readonly></td>
+    <td class="label">Section</td>
+    <td><input value="Voc. 3/5 Digital Business (MEP)" readonly></td>
+</tr>
+<tr>
+    <td class="label">Schedule & Room</td>
+    <td><input value="Monday 15:00 - 17:00 & Friday 08:00 - 10:00 (Room 1021)" readonly></td>
+    <td class="label">Instructor</td>
+    <td><input value="Mr. Jose Cer Gapay Bundalian" readonly></td>
+</tr>
+<tr>
+    <td class="label">Student Name</td>
+    <td><input id="studentName" placeholder="Enter full name"></td>
+    <td class="label">Student ID Number</td>
+    <td><input id="studentId" placeholder="Enter Student ID"></td>
+</tr>
+</table>
+
+<div id="questions"></div>
+
+<div style="text-align:center">
+    <button class="btn-submit" onclick="submitExam()">Submit Examination</button>
+    <button class="btn-print" onclick="triggerCertificatePrint()">Save PDF / Print Certificate</button>
+</div>
+
+<div id="result"></div>
+
+</div>
+
+<!-- ELEGANT COMPUTER PROGRAMMING ACADEMIC CERTIFICATE -->
+<div id="certificatePrintArea">
+    <div class="cert-frame">
+        <div class="cert-watermark" aria-hidden="true">CP</div>
+        <div class="cert-topline">CHUMPHON VOCATIONAL COLLEGE</div>
+        <div class="cert-header">
+            <img src="https://image2url.com/r2/default/images/1769014503355-aed3a663-edee-4712-974b-a5aa8787a845.png" class="cert-logo" alt="Chumphon Vocational College Logo">
+            <div class="cert-header-copy">
+                <div class="cert-inst-title">Chumphon Vocational College</div>
+                <div class="cert-subtitle">Information Technology Department · Digital Business (MEP)</div>
+            </div>
+            <div class="cert-subject-mark">COMPUTER<br>PROGRAMMING</div>
+        </div>
+
+        <div class="cert-title-area">
+            <div class="cert-eyebrow">FINAL ASSESSMENT RECORD</div>
+            <div class="cert-main-title">Certificate of Achievement</div>
+            <div class="cert-rule"><span></span><span class="cert-diamond">◆</span><span></span></div>
+            <div class="cert-recipient-label">PRESENTED TO</div>
+            <div class="cert-student-name" id="certStudentName">Student Name</div>
+            <div class="cert-meta-info">STUDENT ID: <span id="certStudentId">—</span> <span class="meta-divider">|</span> SECTION: Voc. 3/5 Digital Business (MEP)</div>
+        </div>
+
+        <div class="cert-body">
+            In recognition of the student's performance in the <strong>Final Examination</strong> for
+            <strong>Computer Programming (21910-2010)</strong>, assessing knowledge of computational thinking, algorithms,
+            programming languages, variables and data types, control structures, functions, data structures,
+            debugging, and object-oriented programming principles.
+        </div>
+
+        <div class="cert-score-card">
+            <div class="cert-score-item">
+                <span class="cert-score-label">EXAMINATION SCORE</span>
+                <span class="cert-score-val"><span id="certRawScore">0</span><small> / 60</small></span>
+            </div>
+            <div class="cert-score-divider"></div>
+            <div class="cert-score-item">
+                <span class="cert-score-label">WEIGHTED FINAL GRADE</span>
+                <span class="cert-score-val"><span id="certWeightedScore">0.00</span><small> / 30</small></span>
+            </div>
+        </div>
+
+        <div class="cert-footer-grid">
+            <div class="cert-date-block">
+                <div class="cert-footer-label">ASSESSMENT DETAILS</div>
+                <strong>Course:</strong> Computer Programming<br>
+                <strong>Course Code:</strong> 21910-2010<br>
+                <strong>Date Issued:</strong> <span id="certDate">October 22, 2026</span><br>
+                <strong>Location:</strong> Chumphon, Thailand
+            </div>
+
+            <div class="cert-signature-block">
+                <div class="cert-signature-script" aria-label="Stylized signature">J. C. G. Bundalian</div>
+                <div class="cert-signature-line"></div>
+                <div class="cert-teacher-name">Mr. Jose Cer Gapay Bundalian</div>
+                <div class="cert-teacher-title">Course Instructor · Computer Programming</div>
+            </div>
+        </div>
+        <div class="cert-bottomline">COMPUTATIONAL THINKING · ALGORITHMS · SOFTWARE DEVELOPMENT</div>
+    </div>
+</div>
+
+<!-- POPUP MODAL FOR RETAKE QUESTION -->
+<div id="retakeModalOverlay">
+    <div class="modal-card">
+        <h3>Examination Recorded</h3>
+        <p>Your score has been successfully recorded.<br><br><strong>Would you like to take the test again?</strong></p>
+        <div class="modal-actions">
+            <button class="btn-modal-yes" onclick="retakeExamWithoutRestrictions()">Yes (Retake)</button>
+            <button class="btn-modal-no" onclick="closeRetakeModal()">No (Close)</button>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2026 <strong>Chumphon Vocational College</strong> — Information Technology Department &mdash; All Rights Reserved.</p>
+</footer>
+
+<script>
+let restrictionsActive = true;
+let examSubmitted = false;
+
+/* START EXAM AND ENTER FULLSCREEN AUTOMATICALLY */
+function startExamFullscreen() {
+    document.getElementById("startModalOverlay").style.display = "none";
+    requestFullscreenMode();
+}
+
+function requestFullscreenMode() {
+    const el = document.documentElement;
+    if (el.requestFullscreen) {
+        el.requestFullscreen().catch(() => {});
+    } else if (el.webkitRequestFullscreen) {
+        el.webkitRequestFullscreen();
+    } else if (el.msRequestFullscreen) {
+        el.msRequestFullscreen();
+    }
+}
+
+// Automatically trigger on page load
+window.addEventListener("DOMContentLoaded", () => {
+    requestFullscreenMode();
+});
+
+// ESC KEY IS UNRESTRICTED
+document.addEventListener('keydown', function(e){
+    if (!restrictionsActive) return;
+    
+    // Ctrl key security block (Copy/Paste/Print/Save)
+    if(e.ctrlKey && ['c','v','p','C','V','P','s','u','x'].includes(e.key)){
+        e.preventDefault();
+        alert("Copying, pasting, saving, and printing shortcuts are disabled.");
+    }
+});
+
+// Detect PrintScreen
+document.addEventListener('keyup', function(e){
+    if (!restrictionsActive) return;
+    if(e.key === "PrintScreen" || e.keyCode === 44){
+        alert("Screenshots are not allowed!");
+        document.body.classList.add("flash-alert");
+        setTimeout(()=>document.body.classList.remove("flash-alert"),2000);
+    }
+});
+
+// Warn on blur
+window.addEventListener('blur', function(){
+    if (!restrictionsActive) return;
+    alert("Do not leave the exam window!");
+});
+</script>
+
+<script>
+let timeLeft=5400;
+setInterval(()=>{
+    let m=Math.floor(timeLeft/60);
+    let s=timeLeft%60;
+    document.getElementById("timer").textContent=
+    `Time Remaining: ${m}:${s.toString().padStart(2,"0")}`;
+    if(timeLeft > 0) timeLeft--;
+},1000);
+
+// Questions Array
+const questions = [
+    {
+        "type": "section",
+        "title": "Topic 1: Introduction to Programming & Algorithm Design",
+        "image": "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1000&q=85",
+        "paragraphs": [
+            "Programming requires translating requirements into precise algorithms. Strong solutions consider correctness, efficiency, readability, testability, and constraints before implementation."
+        ]
+    },
+    {
+        "q": "1. A program meets its sample outputs but fails on large inputs. Which improvement should be investigated first?",
+        "o": [
+            "Measure runtime and memory use on representative large inputs before choosing an optimization",
+            "Rewrite the interface without profiling",
+            "Remove input validation to reduce code length",
+            "Add more comments and assume performance will improve"
+        ],
+        "c": 0
+    },
+    {
+        "q": "2. A task description contains ambiguous requirements. What is the strongest first step before implementing the algorithm?",
+        "o": [
+            "Write the final user manual",
+            "Select a programming language based only on popularity",
+            "Choose the first interpretation and start coding",
+            "Clarify expected inputs, outputs, constraints, and edge cases"
+        ],
+        "c": 3
+    },
+    {
+        "q": "3. An algorithm processes each of n records once, with constant work per record. What is its time complexity?",
+        "o": [
+            "O(1)",
+            "O(n)",
+            "O(n²)",
+            "O(log n)"
+        ],
+        "c": 1
+    },
+    {
+        "q": "4. Which property most directly distinguishes a correct algorithm from one that merely terminates?",
+        "o": [
+            "It produces the specified result for all valid inputs",
+            "It contains no comments",
+            "It uses the fewest variable names",
+            "It is written in a popular language"
+        ],
+        "c": 0
+    },
+    {
+        "q": "5. A flowchart decision branch omits the case where input equals the boundary value. What is the most likely risk?",
+        "o": [
+            "Reduced memory usage",
+            "A boundary-condition defect",
+            "Automatic error recovery",
+            "Improved portability"
+        ],
+        "c": 1
+    },
+    {
+        "q": "6. Why is pseudocode useful before implementing a solution in a specific language?",
+        "o": [
+            "It automatically compiles into every language",
+            "It replaces testing completely",
+            "It guarantees the program has no bugs",
+            "It lets the developer evaluate logic independently of language syntax"
+        ],
+        "c": 3
+    },
+    {
+        "type": "section",
+        "title": "Topic 2: Programming Languages, Translation & Development Tools",
+        "image": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1000&q=85",
+        "paragraphs": [
+            "Compilers, interpreters, and development environments support different stages of building software. Language choice depends on runtime, platform, maintainability, performance, and project needs."
+        ]
+    },
+    {
+        "q": "7. A program must run on several operating systems with minimal platform-specific changes. Which language characteristic is most helpful?",
+        "o": [
+            "Dependence on one machine's instruction set",
+            "Use of hard-coded device addresses",
+            "Portability through a suitable runtime or standardized implementation",
+            "Manual rewriting for every processor"
+        ],
+        "c": 2
+    },
+    {
+        "q": "8. A syntax error prevents a compiled program from building. Which tool feature is most directly useful?",
+        "o": [
+            "A spreadsheet chart",
+            "Compiler diagnostics that identify the invalid construct",
+            "A production monitoring dashboard",
+            "A network packet analyzer only"
+        ],
+        "c": 1
+    },
+    {
+        "q": "9. A team needs to inspect variable values while a program is paused at a breakpoint. Which tool is appropriate?",
+        "o": [
+            "A package icon library",
+            "A linker only",
+            "A debugger",
+            "A text formatter only"
+        ],
+        "c": 2
+    },
+    {
+        "q": "10. Which statement best describes the difference between compilation and interpretation in general terms?",
+        "o": [
+            "Compilation translates code ahead of execution, while interpretation executes through a runtime process; implementations can combine approaches",
+            "Interpreters cannot report errors",
+            "Interpretation always produces a standalone executable before running",
+            "All programming languages use exactly one method"
+        ],
+        "c": 0
+    },
+    {
+        "q": "11. A developer selects a language solely because it is trending, although the project requires low-level hardware control. What is the core decision-making flaw?",
+        "o": [
+            "The language was not evaluated against technical requirements",
+            "The project has too many comments",
+            "The developer considered too many constraints",
+            "The developer used version control"
+        ],
+        "c": 0
+    },
+    {
+        "q": "12. A codebase works only on one developer's machine because it relies on undocumented local settings. Which practice would most directly improve reproducibility?",
+        "o": [
+            "Remove dependency declarations",
+            "Store credentials directly in source code",
+            "Document and manage dependencies and environment configuration",
+            "Rename every variable"
+        ],
+        "c": 2
+    },
+    {
+        "type": "section",
+        "title": "Topic 3: Variables, Data Types & Memory",
+        "image": "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1000&q=85",
+        "paragraphs": [
+            "Data types define the operations and values that variables can represent. Correct type selection and scope management help prevent invalid operations, unintended state changes, and avoidable defects."
+        ]
+    },
+    {
+        "q": "13. A variable intended to store a whole-number count receives 4.7. What is the key issue to consider?",
+        "o": [
+            "Whether the variable name uses capital letters only",
+            "Whether the program has a logo",
+            "Whether the chosen type and conversion policy preserve the intended meaning",
+            "Whether comments are longer than the code"
+        ],
+        "c": 2
+    },
+    {
+        "q": "14. A value must remain unchanged throughout program execution after initialization. Which construct best communicates that intent where supported?",
+        "o": [
+            "A mutable global variable",
+            "A constant or immutable binding",
+            "A loop counter",
+            "An uninitialized pointer"
+        ],
+        "c": 1
+    },
+    {
+        "q": "15. A function unexpectedly changes a variable declared outside it. Which concept should be examined first?",
+        "o": [
+            "Keyboard layout",
+            "Variable scope and side effects",
+            "Compiler installation date",
+            "Image resolution"
+        ],
+        "c": 1
+    },
+    {
+        "q": "16. A program compares a decimal calculation to an exact floating-point literal and occasionally gets an unexpected result. What is the most robust approach?",
+        "o": [
+            "Remove the calculation",
+            "Convert all values to strings and compare alphabetically",
+            "Use an appropriate tolerance or a suitable exact numeric representation",
+            "Assume floating-point values are always exact"
+        ],
+        "c": 2
+    },
+    {
+        "q": "17. Which declaration best represents a value that can only be true or false?",
+        "o": [
+            "Floating-point",
+            "Array",
+            "Boolean",
+            "String"
+        ],
+        "c": 2
+    },
+    {
+        "q": "18. A program accepts user input as text but performs arithmetic without validating or converting it. What is the principal risk?",
+        "o": [
+            "The input becomes encrypted automatically",
+            "Type errors or incorrect calculations caused by invalid or unexpected input",
+            "The program will always become faster",
+            "The compiler will automatically infer every intended value"
+        ],
+        "c": 1
+    },
+    {
+        "type": "section",
+        "title": "Topic 4: Operators, Expressions & Evaluation",
+        "image": "https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=1000&q=85",
+        "paragraphs": [
+            "Expressions combine operators and operands according to precedence and associativity rules. Developers should reason carefully about type conversion, side effects, and logical conditions."
+        ]
+    },
+    {
+        "q": "19. Given x = 10 + 5 * 2, what is x under standard arithmetic precedence?",
+        "o": [
+            "15",
+            "20",
+            "30",
+            "25"
+        ],
+        "c": 1
+    },
+    {
+        "q": "20. A condition should be true only when age is at least 18 AND consent is true. Which expression captures this requirement?",
+        "o": [
+            "age < 18 AND consent",
+            "age >= 18 AND consent == true",
+            "age = 18 AND consent = false",
+            "age > 18 OR consent"
+        ],
+        "c": 1
+    },
+    {
+        "q": "21. A developer uses assignment where an equality comparison is required in a condition. What category of problem is most likely?",
+        "o": [
+            "An image-rendering issue",
+            "An operator-selection or logic defect",
+            "A network bandwidth issue",
+            "A database normalization issue"
+        ],
+        "c": 1
+    },
+    {
+        "q": "22. What is the value of (true OR false) AND false under standard Boolean precedence when parentheses are applied first?",
+        "o": [
+            "undefined",
+            "1",
+            "false",
+            "true"
+        ],
+        "c": 2
+    },
+    {
+        "q": "23. Which practice makes a complex Boolean expression easier to review?",
+        "o": [
+            "Add meaningful intermediate Boolean variables and explicit grouping where useful",
+            "Use variable names such as a1 and b2 only",
+            "Replace all conditions with nested loops",
+            "Remove the tests that fail"
+        ],
+        "c": 0
+    },
+    {
+        "q": "24. A program uses integer division when calculating an average and loses the fractional part. What is the best fix?",
+        "o": [
+            "Ignore the fractional part in every case",
+            "Use a string for the average",
+            "Use a suitable numeric type or conversion before division",
+            "Multiply the final integer by zero"
+        ],
+        "c": 2
+    },
+    {
+        "type": "section",
+        "title": "Topic 5: Conditional Logic & Branching",
+        "image": "https://images.unsplash.com/photo-1504639725590-34d0984388bd?auto=format&fit=crop&w=1000&q=85",
+        "paragraphs": [
+            "Branching selects execution paths based on conditions. Clear conditions, exhaustive cases, and appropriate boundary checks make programs easier to verify and maintain."
+        ]
+    },
+    {
+        "q": "25. A discount applies when a customer spends at least ฿1,000. Which condition correctly includes a purchase of exactly ฿1,000?",
+        "o": [
+            "total >= 1000",
+            "total < 1000",
+            "total != 1000",
+            "total > 1000"
+        ],
+        "c": 0
+    },
+    {
+        "q": "26. Several mutually exclusive menu choices are represented by one variable with known discrete values. Which structure may improve clarity?",
+        "o": [
+            "A global variable that changes randomly",
+            "A recursive call with no base case",
+            "A switch or equivalent multi-branch selection structure",
+            "An infinite loop"
+        ],
+        "c": 2
+    },
+    {
+        "q": "27. A program checks a high-priority condition after a broader condition that already matches the same inputs. What can happen?",
+        "o": [
+            "The compiler automatically reorders the branches correctly",
+            "The specific branch becomes unreachable",
+            "The conditions become constants",
+            "The later condition always runs first"
+        ],
+        "c": 1
+    },
+    {
+        "q": "28. What is the safest way to handle an unexpected option value in a menu?",
+        "o": [
+            "Execute the first option by default without notice",
+            "Assume the value is valid",
+            "Provide a default or validation path with a clear response",
+            "Terminate the operating system"
+        ],
+        "c": 2
+    },
+    {
+        "q": "29. A grading program assigns an incorrect category only for scores near a cutoff. Which tests are most relevant?",
+        "o": [
+            "Only a test with the maximum score",
+            "Tests that use the same score repeatedly",
+            "Only a test with zero",
+            "Boundary-value tests immediately below, at, and above each cutoff"
+        ],
+        "c": 3
+    },
+    {
+        "q": "30. Why should complex conditions be decomposed into named helper conditions when appropriate?",
+        "o": [
+            "It increases ambiguity",
+            "It improves readability and makes each rule easier to test",
+            "It removes the need to define requirements",
+            "It guarantees zero runtime cost"
+        ],
+        "c": 1
+    },
+    {
+        "type": "section",
+        "title": "Topic 6: Loops, Iteration & Termination",
+        "image": "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1000&q=85",
+        "paragraphs": [
+            "Iteration processes repeated tasks. Loop correctness depends on initialization, the loop invariant, progress toward termination, and handling of boundary cases."
+        ]
+    },
+    {
+        "q": "31. A loop should process every item in an array of length n using zero-based indexing. Which condition avoids accessing index n?",
+        "o": [
+            "i < n",
+            "i < 0",
+            "i <= n",
+            "i != n + 1"
+        ],
+        "c": 0
+    },
+    {
+        "q": "32. A while loop never terminates because its controlling variable is unchanged inside the loop. What is the underlying defect?",
+        "o": [
+            "The program has too many functions",
+            "The variable is too descriptive",
+            "The loop makes no progress toward its termination condition",
+            "The loop body contains comments"
+        ],
+        "c": 2
+    },
+    {
+        "q": "33. A process must run once before checking whether to repeat. Which loop structure directly matches this requirement?",
+        "o": [
+            "A do-while or post-test loop",
+            "A pre-test while loop only",
+            "A class constructor only",
+            "A switch statement"
+        ],
+        "c": 0
+    },
+    {
+        "q": "34. A loop executes for i = 1 through i <= 5, incrementing i by one each time. How many iterations occur?",
+        "o": [
+            "4",
+            "5",
+            "0",
+            "6"
+        ],
+        "c": 1
+    },
+    {
+        "q": "35. A nested loop iterates n times in the outer loop and n times in the inner loop. If the body performs constant work, what is the time complexity?",
+        "o": [
+            "O(n)",
+            "O(log n)",
+            "O(1)",
+            "O(n²)"
+        ],
+        "c": 3
+    },
+    {
+        "q": "36. A loop skips processing when a record is invalid but should continue with the next record. Which control statement is usually most appropriate?",
+        "o": [
+            "break",
+            "return from the entire program",
+            "continue",
+            "exit the operating system"
+        ],
+        "c": 2
+    },
+    {
+        "type": "section",
+        "title": "Topic 7: Functions, Scope & Modular Design",
+        "image": "https://images.unsplash.com/photo-1542831371-29b0f74f9713?auto=format&fit=crop&w=1000&q=85",
+        "paragraphs": [
+            "Functions encapsulate a task behind a defined interface. Cohesion, parameter validation, predictable return values, and limited side effects improve reuse and testability."
+        ]
+    },
+    {
+        "q": "37. A calculation is repeated in five places and must be updated consistently. Which design is most maintainable?",
+        "o": [
+            "Remove the calculation from the program",
+            "Use unrelated global variables",
+            "Encapsulate the calculation in a well-named function",
+            "Copy the updated calculation into only one location"
+        ],
+        "c": 2
+    },
+    {
+        "q": "38. A function accepts a parameter but never uses it, and its documented behavior suggests the caller's value matters. What should the developer do?",
+        "o": [
+            "Ignore the mismatch permanently",
+            "Review the function contract and either use the parameter or revise the interface and documentation",
+            "Rename the parameter to x",
+            "Add another unused parameter"
+        ],
+        "c": 1
+    },
+    {
+        "q": "39. A function should calculate a value without changing external program state. Which design is preferable?",
+        "o": [
+            "Modify unrelated objects during calculation",
+            "Use explicit inputs and return the result with minimal side effects",
+            "Use many global variables",
+            "Print the result instead of returning it in every context"
+        ],
+        "c": 1
+    },
+    {
+        "q": "40. What is the primary benefit of keeping a function focused on one coherent responsibility?",
+        "o": [
+            "It improves cohesion, reuse, and maintainability",
+            "It forces every variable to be global",
+            "It guarantees the code has no runtime errors",
+            "It makes testing impossible"
+        ],
+        "c": 0
+    },
+    {
+        "q": "41. A recursive function repeatedly calls itself. Which element is essential to prevent unbounded recursion for valid inputs?",
+        "o": [
+            "A larger function name",
+            "A base case that stops further recursive calls",
+            "A comment at the end",
+            "A global counter that never changes"
+        ],
+        "c": 1
+    },
+    {
+        "q": "42. A function returns a status code and also modifies a global error variable. What concern does this design raise?",
+        "o": [
+            "It guarantees thread safety",
+            "The function has multiple communication channels and hidden side effects",
+            "It prevents the function from being called twice",
+            "It always improves encapsulation"
+        ],
+        "c": 1
+    },
+    {
+        "type": "section",
+        "title": "Topic 8: Arrays, Collections & Data Structures",
+        "image": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1000&q=85",
+        "paragraphs": [
+            "Data structures affect how information is stored, accessed, and updated. Index boundaries, traversal logic, operation costs, and appropriate structure selection are essential."
+        ]
+    },
+    {
+        "q": "43. An array contains 12 elements indexed from zero. What is the final valid index?",
+        "o": [
+            "11",
+            "12",
+            "10",
+            "13"
+        ],
+        "c": 0
+    },
+    {
+        "q": "44. A program needs frequent insertion and removal at both ends of a collection. Which data structure may be more appropriate than a fixed-size array?",
+        "o": [
+            "A deque or suitable linked structure",
+            "A single integer",
+            "A constant string",
+            "A Boolean flag"
+        ],
+        "c": 0
+    },
+    {
+        "q": "45. A search checks each element in an unsorted array until a match is found. What is the worst-case time complexity?",
+        "o": [
+            "O(n)",
+            "O(log n)",
+            "O(n²)",
+            "O(1)"
+        ],
+        "c": 0
+    },
+    {
+        "q": "46. A program reads array[i] when i equals the array length. What is the issue?",
+        "o": [
+            "A valid access to the last element",
+            "A change in the array's data type",
+            "An out-of-bounds access",
+            "A guaranteed automatic resize"
+        ],
+        "c": 2
+    },
+    {
+        "q": "47. Which data structure is most suitable for processing items in the order they arrive, first in first out?",
+        "o": [
+            "Tree root only",
+            "Stack",
+            "Queue",
+            "A single Boolean"
+        ],
+        "c": 2
+    },
+    {
+        "q": "48. A collection must support fast lookup by a unique key rather than by numeric position. Which structure is often suitable?",
+        "o": [
+            "A two-dimensional image",
+            "A floating-point variable",
+            "A fixed loop counter",
+            "A map or dictionary"
+        ],
+        "c": 3
+    },
+    {
+        "type": "section",
+        "title": "Topic 9: Object-Oriented Design, Debugging & Testing",
+        "image": "https://images.unsplash.com/photo-1607799279861-4dd421887fb3?auto=format&fit=crop&w=1000&q=85",
+        "paragraphs": [
+            "Object-oriented design models state and behavior through classes and objects. Debugging and testing use evidence, reproducible cases, and systematic isolation to identify defects."
+        ]
+    },
+    {
+        "q": "49. A class exposes all internal fields publicly, allowing callers to place an object in an invalid state. Which principle would help address this?",
+        "o": [
+            "Encapsulation with controlled access and validation",
+            "Duplicating every method",
+            "Removing all constructors",
+            "Unrestricted global access"
+        ],
+        "c": 0
+    },
+    {
+        "q": "50. A subclass provides its own implementation of a method defined by its parent. This is an example of:",
+        "o": [
+            "Method overriding and polymorphic behavior",
+            "Variable initialization",
+            "Array indexing",
+            "Compilation only"
+        ],
+        "c": 0
+    },
+    {
+        "q": "51. A bug appears only with a particular sequence of user actions. What is the best first debugging strategy?",
+        "o": [
+            "Reproduce the sequence, isolate the failing step, and inspect relevant state",
+            "Assume the hardware is defective",
+            "Delete the failing test",
+            "Rewrite the entire program immediately"
+        ],
+        "c": 0
+    },
+    {
+        "q": "52. A test suite passes on typical inputs but fails on empty input. What testing gap does this reveal?",
+        "o": [
+            "Insufficient edge-case coverage",
+            "A guaranteed compiler bug",
+            "Too much code formatting",
+            "Excessive use of constants"
+        ],
+        "c": 0
+    },
+    {
+        "q": "53. A developer fixes a defect and wants to ensure it does not return in a later version. What should be added?",
+        "o": [
+            "A screenshot of the error",
+            "A decorative comment only",
+            "A regression test that reproduces the original failure",
+            "A longer variable name"
+        ],
+        "c": 2
+    },
+    {
+        "q": "54. Which test approach checks a function against expected outputs for a range of valid and invalid inputs?",
+        "o": [
+            "Testing only the user interface color",
+            "Changing code until it looks right",
+            "Removing the expected results",
+            "Systematic unit testing with defined assertions"
+        ],
+        "c": 3
+    },
+    {
+        "type": "section",
+        "title": "Topic 10: Code Quality, Reliability & Software Engineering",
+        "image": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1000&q=85",
+        "paragraphs": [
+            "Reliable software depends on readable code, meaningful tests, version control, documentation, and systematic validation. Correctness includes expected behavior and robust handling of invalid inputs."
+        ]
+    },
+    {
+        "q": "55. A program is difficult to maintain because the same logic is copied across many modules. Which principle is most relevant?",
+        "o": [
+            "Remove all functions",
+            "Avoid meaningful names",
+            "Increase duplication",
+            "DRY: Don't Repeat Yourself"
+        ],
+        "c": 3
+    },
+    {
+        "q": "56. A team wants to identify when a defect was introduced and collaborate safely on code changes. Which practice is most useful?",
+        "o": [
+            "Use version control with meaningful commits and review",
+            "Email separate source files without tracking",
+            "Keep only the latest local copy",
+            "Share one account and overwrite changes"
+        ],
+        "c": 0
+    },
+    {
+        "q": "57. A function is correct for ordinary values but crashes on empty input. What is the strongest improvement?",
+        "o": [
+            "Remove the function's tests",
+            "Catch every error and ignore it silently",
+            "Assume empty input never occurs",
+            "Define and implement explicit behavior for empty input, then test it"
+        ],
+        "c": 3
+    },
+    {
+        "q": "58. Which code review comment is most actionable?",
+        "o": [
+            "This code is bad",
+            "I do not like the variable names",
+            "Rewrite everything using another language",
+            "The loop may skip the last element when the index reaches n; add a boundary test and adjust the condition"
+        ],
+        "c": 3
+    },
+    {
+        "q": "59. A team measures quality only by the number of lines written. Why is this inadequate?",
+        "o": [
+            "Line count does not directly measure correctness, maintainability, performance, or user value",
+            "More lines always mean more reliable software",
+            "Short programs cannot contain defects",
+            "It measures test coverage exactly"
+        ],
+        "c": 0
+    },
+    {
+        "q": "60. Before releasing a program that handles important records, which process offers the strongest evidence of readiness?",
+        "o": [
+            "Remove error handling to simplify release",
+            "Use documented tests, review, validation, and checks for relevant failure cases",
+            "Run it once on the developer's computer",
+            "Rely only on the program's appearance"
+        ],
+        "c": 1
+    }
+];
+
+const qDiv = document.getElementById("questions");
+let userAnswers = [];
+let questionIndices = [];
+
+let qCounter = 0;
+let currentGridContainer = null;
+
+questions.forEach((item) => {
+    if (item.type === "section") {
+        currentGridContainer = null;
+        
+        let sec = document.createElement("div");
+        sec.className = "section-card";
+        
+        let headerHtml = `<div class="passage-header"><h3>${item.title}</h3></div>`;
+        if(item.image) {
+            headerHtml += `<div class="passage-img-container"><img src="${item.image}" alt="${item.title}" class="passage-img"></div>`;
+        }
+        
+        let pText = `<div class="reading-passage-text">`;
+        item.paragraphs.forEach(p => {
+            pText += `<p>${p}</p>`;
+        });
+        pText += `</div>`;
+        
+        sec.innerHTML = headerHtml + pText;
+        qDiv.appendChild(sec);
+    } else {
+        qCounter++;
+        let qIndex = qCounter - 1;
+        userAnswers[qIndex] = null;
+        questionIndices[qIndex] = item.c;
+
+        if (!currentGridContainer) {
+            currentGridContainer = document.createElement("div");
+            currentGridContainer.className = "questions-grid";
+            qDiv.appendChild(currentGridContainer);
+        }
+
+        let box = document.createElement("div");
+        box.className = "question";
+        box.id = `q_box_${qIndex}`;
+        box.innerHTML = `<div class="question-title">${item.q}</div>`;
+        
+        let choiceWrapper = document.createElement("div");
+        item.o.forEach((opt, idx) => {
+            let d = document.createElement("div");
+            d.className = "choice";
+            d.textContent = `${String.fromCharCode(65 + idx)}. ${opt}`;
+            
+            d.onclick = () => {
+                if (examFrozen && restrictionsActive) return;
+                
+                if (box.classList.contains("locked")) return;
+                
+                userAnswers[qIndex] = idx;
+                d.classList.add("selected");
+                box.classList.add("locked");
+            };
+            choiceWrapper.appendChild(d);
+        });
+        box.appendChild(choiceWrapper);
+        currentGridContainer.appendChild(box);
+    }
+});
+
+function calculateScore() {
+    let raw = 0;
+    userAnswers.forEach((ans, i) => {
+        if (ans === questionIndices[i]) {
+            raw++;
+        }
+    });
+    let weighted = (raw / 60 * 30).toFixed(2);
+    return { raw, weighted };
+}
+
+function submitExam(){
+    if (examSubmitted) return;
+
+    const nameInput = document.getElementById("studentName").value.trim();
+    const idInput = document.getElementById("studentId").value.trim();
+    if (!nameInput || !idInput) {
+        alert("Please enter your full name and Student ID before submitting.");
+        return;
+    }
+    const validStudentIds = ["67219100160", "67219100161", "67219100162", "67219100163", "67219100164", "67219100167", "67219100168", "67219100169", "67219100170", "67219100171", "67219100172", "67219100173", "67219100174", "67219100175", "67219100176", "67219100177", "67219100178", "67219100180", "67219100182", "67219100183", "67219100184", "67219100187", "67219100188", "67219100189", "67219100190", "67219100191", "67219100192", "67219100193", "67219100194", "67219100195", "67219100196", "67219100197", "67219100199"];
+    if (!validStudentIds.includes(idInput)) {
+        alert("Student ID not found in the Computer Programming class list. Please check the ID.");
+        return;
+    }
+
+    const { raw, weighted } = calculateScore();
+    const storageKey = "cpvc_computer_programming_final_exam_scores";
+    let records = {};
+    try { records = JSON.parse(localStorage.getItem(storageKey) || "{}") || {}; } catch(e) {}
+    const previous = records[idInput] || {};
+    records[idInput] = {
+        raw: raw,
+        total: 60,
+        weighted: Number(Number(weighted).toFixed(2)),
+        studentName: nameInput,
+        attempts: (Number(previous.attempts) || 0) + 1,
+        submittedAt: new Date().toISOString()
+    };
+    localStorage.setItem(storageKey, JSON.stringify(records));
+
+    examSubmitted = true;
+    document.querySelectorAll('.choice').forEach(el => el.style.pointerEvents = 'none');
+
+    const resultDiv = document.getElementById("result");
+    resultDiv.style.display = "block";
+    resultDiv.innerHTML = `
+        <h2 style="color:var(--accent); margin-bottom:10px;">EXAM SUBMITTED SUCCESSFULLY</h2>
+        <p style="font-size:18px; margin-bottom:8px;">Thank you for completing the examination.</p>
+        <div style="font-size:22px; font-weight:bold; margin-top:12px; color:#fff;">
+            Raw Score: ${raw} / 60<br>
+            30% Weighted Score: <span style="color:var(--accent);">${weighted} / 30</span>
+        </div>
+        <p style="margin-top:10px;color:#86efac;">Your Final Exam score has been saved to the Final Grading System.</p>
+    `;
+    resultDiv.scrollIntoView({ behavior: 'smooth' });
+    setTimeout(() => {
+        document.getElementById("retakeModalOverlay").style.display = "flex";
+    }, 600);
+}
+
+function triggerCertificatePrint() {
+    if (!examSubmitted) {
+        alert("Please submit and finish the examination before saving the certificate.");
+        return;
+    }
+const nameInput = document.getElementById("studentName").value.trim();
+    const idInput = document.getElementById("studentId").value.trim();
+    
+    const { raw, weighted } = calculateScore();
+
+    document.getElementById("certStudentName").innerText = nameInput !== "" ? nameInput : "Student Name";
+    document.getElementById("certStudentId").innerText = idInput !== "" ? idInput : "N/A";
+    document.getElementById("certRawScore").innerText = raw;
+    document.getElementById("certWeightedScore").innerText = weighted;
+
+    document.getElementById("certDate").innerText = new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+
+    window.print();
+}
+
+function closeRetakeModal() {
+    document.getElementById("retakeModalOverlay").style.display = "none";
+}
+
+function retakeExamWithoutRestrictions() {
+    examSubmitted = false;
+    restrictionsActive = false;
+    
+    examFrozen = false;
+    document.body.classList.remove("freeze");
+    document.getElementById("securityOverlay").style.display = "none";
+    document.getElementById("retakeModalOverlay").style.display = "none";
+    document.getElementById("result").style.display = "none";
+
+    userAnswers = new Array(60).fill(null);
+    document.querySelectorAll('.question').forEach(q => {
+        q.classList.remove('locked');
+    });
+    document.querySelectorAll('.choice').forEach(c => {
+        c.classList.remove('selected');
+        c.style.pointerEvents = 'auto';
+        c.style.opacity = '1';
+    });
+
+    timeLeft = 5400;
+
+    alert("Restrictions have been removed! You can now retake the exam freely.");
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+
+<script>
+/* ===============================
+   STRICT EXAM SECURITY SYSTEM
+================================ */
+
+window.addEventListener("beforeunload", function (e) {
+    if (!restrictionsActive) return;
+    e.preventDefault();
+    e.returnValue = "Exam in progress. Leaving will submit your exam.";
+});
+
+["copy","paste","cut","contextmenu"].forEach(event=>{
+    document.addEventListener(event,e=>{
+        if (!restrictionsActive) return;
+        e.preventDefault();
+        alert("Action disabled during examination.");
+    });
+});
+
+document.addEventListener("selectstart", e => {
+    if (!restrictionsActive) return;
+    e.preventDefault();
+});
+
+let examLocked = false;
+
+function securityViolation(message){
+    if (!restrictionsActive || examLocked) return;
+    examLocked = true;
+
+    alert(message + "\nYour exam will be submitted.");
+
+    submitExam();
+}
+
+document.addEventListener("visibilitychange", function(){
+    if (!restrictionsActive) return;
+    if (document.hidden) {
+        securityViolation("You left the exam window!");
+    }
+});
+
+let touchStartY = 0;
+document.addEventListener("touchstart", e=>{
+    if (!restrictionsActive) return;
+    touchStartY = e.touches[0].clientY;
+});
+
+document.addEventListener("touchmove", e=>{
+    if (!restrictionsActive) return;
+    let touchMoveY = e.touches[0].clientY;
+    if(Math.abs(touchMoveY - touchStartY) > 120){
+        securityViolation("Gesture detected!");
+    }
+});
+
+document.addEventListener('gesturestart', e => { if (restrictionsActive) e.preventDefault(); });
+document.addEventListener('gesturechange', e => { if (restrictionsActive) e.preventDefault(); });
+document.addEventListener('gestureend', e => { if (restrictionsActive) e.preventDefault(); });
+
+</script>
+
+<audio id="alarmSound" loop>
+    <source src="https://image2url.com/r2/default/audio/1769311028308-f1317f8e-a263-48aa-b094-95803b516508.mp3" type="audio/mpeg">
+</audio>
+
+<div id="securityOverlay">
+    <h1>⚠ EXAM VIOLATION DETECTED ⚠<br>
+    SCREENSHOT AND COPY PASTE ARE NOT ALLOWED</h1>
+</div>
+
+<script>
+/* ===============================
+   MAXIMUM EXAM SECURITY SYSTEM
+================================ */
+
+let examFrozen = false;
+
+function freezeExam(reason){
+    if (!restrictionsActive || examFrozen) return;
+    examFrozen = true;
+
+    document.body.classList.add("freeze");
+    document.getElementById("securityOverlay").style.display="flex";
+
+    const alarm=document.getElementById("alarmSound");
+    alarm.volume=1;
+    alarm.play().catch(()=>{});
+
+    alert(reason + "\nExam will be submitted automatically.");
+
+    setTimeout(()=>{
+        submitExam();
+    },3000);
+}
+
+</script>
+
+</body>
+</html>
